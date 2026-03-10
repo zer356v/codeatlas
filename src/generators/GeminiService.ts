@@ -9,7 +9,7 @@ export class GeminiService {
 
   async generateDocs(scannedData: ScannedProject): Promise<DocsResult> {
     try {
-      const response = await fetch('http://localhost:3000/generate', {
+      const response = await fetch('https://codeatlas-backend.onrender.com/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ scannedData })
@@ -27,7 +27,7 @@ export class GeminiService {
       };
 
     } catch (error: any) {
-      throw new Error(`CodeAtlas Backend Error: ${error.message}. Make sure backend is running!`);
+      throw new Error(`CodeAtlas Backend Error: ${error.message}`);
     }
   }
 }
