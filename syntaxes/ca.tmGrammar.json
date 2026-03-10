@@ -1,0 +1,14 @@
+{
+  "name": "CodeAtlas",
+  "scopeName": "source.ca",
+  "patterns": [
+    {
+      "match": "@[a-zA-Z]+",
+      "name": "keyword.control.ca"
+    },
+    {
+      "match": "//.*$",
+      "name": "comment.line.ca"
+    }
+  ]
+}

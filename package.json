@@ -1,0 +1,83 @@
+{
+  "name": "codeatlas",
+  "displayName": "CodeAtlas",
+  "description": "One-click project documentation generator",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeatlas.generateFull",
+        "title": "CodeAtlas: Generate Full Project Docs"
+      },
+      {
+        "command": "codeatlas.generateSpecific",
+        "title": "CodeAtlas: Generate Docs for This"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "codeatlas.generateSpecific",
+          "title": "📄 Generate Docs for This"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "codeatlas",
+        "aliases": ["CodeAtlas", "ca"],
+        "extensions": [".ca"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "codeatlas",
+        "scopeName": "source.ca",
+        "path": "./syntaxes/ca.tmGrammar.json"
+      }
+    ],
+    "configuration": {
+      "title": "CodeAtlas",
+      "properties": {
+        "codeatlas.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Gemini API Key"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "@typescript-eslint/typescript-estree": "^8.56.1",
+    "handlebars": "^4.7.8"
+  }
+}

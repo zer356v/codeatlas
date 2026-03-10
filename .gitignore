@@ -1,0 +1,8 @@
+out
+dist
+node_modules
+.vscode-test/
+*.vsix
+.env
+codeatlas-backend/.env
+codeatlas-backend/node_modules
