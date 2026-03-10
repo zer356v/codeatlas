@@ -1,8 +1,15 @@
 {
-  "name": "codeatlas",
-  "displayName": "CodeAtlas",
-  "description": "One-click project documentation generator",
+"name": "codeatlas-ai",
+"displayName": "CodeAtlas AI",
+  "description": "One-click AI-powered project documentation generator",
   "version": "0.0.1",
+  "publisher": "SaiLakshmi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zer356v/codeatlas.git"
+  },
+  "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.109.0"
   },
@@ -48,10 +55,10 @@
     "configuration": {
       "title": "CodeAtlas",
       "properties": {
-        "codeatlas.geminiApiKey": {
+        "codeatlas.backendUrl": {
           "type": "string",
-          "default": "",
-          "description": "Your Gemini API Key"
+          "default": "https://codeatlas-backend.onrender.com",
+          "description": "CodeAtlas backend URL"
         }
       }
     }
